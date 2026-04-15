@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #000000, #434343);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 420px;
+            margin: 40px auto;
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.6);
+            color: white;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .welcome {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            background: #333;
+            color: white;
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #222;
+        }
+
+        .prediction {
+            text-align: center;
+            font-size: 18px;
+            color: #00ffcc;
+            margin-top: 15px;
+        }
+
+        .logout {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #ccc;
+            font-weight: bold;
+        }
+
+        .logout:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="welcome">Welcome {{user}}</div>
+    <h2>Job Status Prediction</h2>
+
+    <form method="post">
+
+        <input type="number" name="Age" placeholder="Age" required>
+
+        <select name="Gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <select name="Education_Level">
+            <option>Bachelor</option>
+            <option>Master</option>
+            <option>PhD</option>
+            <option>High School</option>
+        </select>
+
+        <select name="Industry">
+            <option>IT</option>
+            <option>Healthcare</option>
+            <option>Education</option>
+            <option>Finance</option>
+        </select>
+
+        <input type="number" name="Years_Experience" placeholder="Experience">
+
+        <select name="AI_Adoption_Level">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <select name="Automation_Risk">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <select name="Upskilling_Required">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <input type="number" name="Salary_Before_AI" placeholder="Salary Before">
+        <input type="number" name="Salary_After_AI" placeholder="Salary After">
+
+        <input type="number" name="Work_Hours_Per_Week" placeholder="Work Hours">
+
+        <select name="Remote_Work">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <input type="number" step="0.01" name="Productivity_Change_%" placeholder="Productivity Change %">
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if prediction %}
+        <div class="prediction">
+            Prediction: {{prediction}}
+        </div>
+    {% endif %}
+
+    <a href="/logout" class="logout">Logout</a>
+
+</div>
+
+</body>
+</html>
